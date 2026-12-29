@@ -1,0 +1,40 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Local configuration and credentials
+.env*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+client_secret*.json
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+application_default_credentials.json
+credentials.json
+
+# Firebase, Supabase and local PostgreSQL
+.firebase/
+supabase/.temp/
+supabase/.branches/
+.testdb/
+*.dump
+*.sql.gz
+*.backup
+
+# Diagnostics and browser test output
+*.log
+coverage/
+test-results/
+playwright-report/
+playwright/.auth/
+blob-report/
+.DS_Store
