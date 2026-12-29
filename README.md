@@ -55,6 +55,6 @@ Supabase Free có thể tạm dừng sau 7 ngày ít hoạt động. Giữ cả 
 
 - Trang chủ cho phép tạo lịch nhanh. Trong Công trình thi công, chọn Lịch tháng để xem lịch theo múi giờ cá nhân. Khi đổi lịch chung, kiểm tra giờ cũ và giờ mới trước khi dời các hoạt động.
 - Trong Hồ sơ cá nhân, tìm tên thành phố kèm bang hoặc quốc gia. Chọn kết quả để cập nhật múi giờ. Nếu phải ghim gần đúng, hãy kiểm tra lại múi giờ. Có thể ẩn vị trí theo dự án.
-- Thành phố dự án phản ánh Nhật ký chung. Thành phố cá nhân chỉ đếm các hoạt động bạn tham gia trên mọi dự án. Dữ liệu cá nhân dùng số đếm, không sao chép thông tin từ dự án khác.
+- Mỗi dự án có một thành phố chung. Các tòa nhà phát triển theo hoạt động đã nghiệm thu trong dự án đó. Chọn một tòa nhà để xem lịch sử.
 - Kho bảo hộ có 12 lớp, màu cơ thể và 6 ô lưu bộ đồ. Bản nháp nằm trong phiên trình duyệt. Khi bấm Lưu trang phục, các thành viên sẽ thấy bộ đồ mới trong dự án đang mở.
 - Bốc thăm hết hạn sau 30 phút không hoạt động. Kết quả gần đây lấy từ các phiên được cập nhật trong 7 ngày qua. Lưu trữ phiên chỉ ẩn phiên đó cho người thao tác.

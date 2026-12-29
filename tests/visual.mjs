@@ -13,6 +13,7 @@ try {
       json = await response.json();
     if (json.me) {
       json.me.awards = Object.keys(prizes);
+      json.me.stats["town:film"] = 99;
       json.memories = [
         "film",
         "food",
@@ -54,6 +55,14 @@ try {
   await click("Thành phố");
   await p.locator(".building").first().waitFor();
   assert.equal(await p.locator(".building").count(), 8);
+  assert.equal(
+    await p.getByRole("button", { name: "Cá nhân", exact: true }).count(),
+    0,
+  );
+  assert.equal(
+    await p.locator(".building").first().getAttribute("aria-label"),
+    "RẠP PHIM · 1",
+  );
   await p.locator(".town").screenshot({ path: "/private/tmp/maCity.png" });
   for (const width of [1920, 1024, 901, 820, 390, 320]) {
     await p.setViewportSize({ width, height: 900 });

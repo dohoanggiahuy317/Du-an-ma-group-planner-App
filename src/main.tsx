@@ -977,8 +977,8 @@ function Workspace({
               <p>
                 Xóa vĩnh viễn {lists.length} hạng mục, {items.length} mục,{" "}
                 {plans.length} công trình, {memories.length} hồ sơ và thành phố
-                của dự án. Thành phố cá nhân và trang phục đã lưu vẫn được giữ.
-                Tất cả {members.length} thành viên sẽ mất quyền truy cập.
+                của dự án. Trang phục đã lưu vẫn được giữ. Tất cả{" "}
+                {members.length} thành viên sẽ mất quyền truy cập.
               </p>
               <strong>Không thể hoàn tác.</strong>
               <Hold

@@ -12,7 +12,6 @@ const lots = [
   ["other", "CÔNG VIÊN", "#659b49", 4, 6],
 ] as const;
 export function Town({ d }: { d: Snapshot }) {
-  const [personal, setPersonal] = useState(false);
   const [focus, choose] = useState("");
   const records = (k: string) =>
     d.memories.filter(
@@ -24,136 +23,97 @@ export function Town({ d }: { d: Snapshot }) {
   const [zoom, setZoom] = useState(1);
   const canvas = useRef<HTMLCanvasElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
-  const levels = lots.map(([kind]) =>
-    personal ? Number(d.me.stats["town:" + kind] || 0) : records(kind).length,
-  );
-  const total = levels.reduce((a, b) => a + b, 0);
+  const levels = lots.map(([kind]) => records(kind).length);
   useLayoutEffect(() => {
     paint(canvas.current!, levels);
-  }, [d.memories, d.me.stats, personal]);
+  }, [d.memories]);
   useLayoutEffect(() => {
     const el = viewport.current!;
     el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
     el.scrollTop = (el.scrollHeight - el.clientHeight) / 2;
   }, [zoom]);
   return (
-    <>
-      <div className="tabs">
+    <section className="town pane">
+      <div className="zoomBar">
         <button
-          className={personal ? "" : "sel"}
-          onClick={() => {
-            setPersonal(false);
-            choose("");
-          }}
+          aria-label="Thu nhỏ"
+          disabled={zoom === 1}
+          onClick={() => setZoom(zoom - 0.5)}
         >
-          Dự án
+          −
+        </button>
+        <button aria-label="Về kích thước ban đầu" onClick={() => setZoom(1)}>
+          {zoom * 100}%
         </button>
         <button
-          className={personal ? "sel" : ""}
-          onClick={() => {
-            setPersonal(true);
-            choose("");
-          }}
+          aria-label="Phóng to"
+          disabled={zoom === 3}
+          onClick={() => setZoom(zoom + 0.5)}
         >
-          Cá nhân
+          +
         </button>
       </div>
-      <section className="town pane">
-        <div className="zoomBar">
-          <button
-            aria-label="Thu nhỏ"
-            disabled={zoom === 1}
-            onClick={() => setZoom(zoom - 0.5)}
-          >
-            −
-          </button>
-          <button aria-label="Về kích thước ban đầu" onClick={() => setZoom(1)}>
-            {zoom * 100}%
-          </button>
-          <button
-            aria-label="Phóng to"
-            disabled={zoom === 3}
-            onClick={() => setZoom(zoom + 0.5)}
-          >
-            +
-          </button>
-        </div>
-        <div className="townViewport" ref={viewport}>
-          <div className="townMap" style={{ width: zoom * 100 + "%" }}>
-            <canvas
-              ref={canvas}
-              width="264"
-              height="192"
-              aria-label={
-                personal ? "Thành phố cá nhân" : "Thành phố của dự án"
-              }
-            />
-            {lots.map(([k, name, , i, j], n) => {
-              const [x, y] = point(i, j),
-                count = levels[n];
-              return (
-                count > 0 && (
-                  <button
-                    key={k}
-                    className={"building " + (focus === k ? "chosen" : "")}
-                    title={name + " · " + count}
-                    aria-label={name + " · " + count}
-                    aria-pressed={focus === k}
-                    style={{
-                      left: x / 2.64 + "%",
-                      bottom: (186 - y) / 1.92 + "%",
-                      height: (34 + extra(count)) / 1.92 + "%",
-                    }}
-                    onClick={() => choose(k === focus ? "" : k)}
-                  />
-                )
-              );
-            })}
-            {d.members
-              .filter((m) => !personal || m.person === d.me.id)
-              .slice(0, 4)
-              .map((m, i) => (
-                <span
-                  key={m.person}
-                  title={m.name}
+      <div className="townViewport" ref={viewport}>
+        <div className="townMap" style={{ width: zoom * 100 + "%" }}>
+          <canvas
+            ref={canvas}
+            width="264"
+            height="192"
+            aria-label="Thành phố của dự án"
+          />
+          {lots.map(([k, name, , i, j], n) => {
+            const [x, y] = point(i, j),
+              count = levels[n];
+            return (
+              count > 0 && (
+                <button
+                  key={k}
+                  className={"building " + (focus === k ? "chosen" : "")}
+                  title={name + " · " + count}
+                  aria-label={name + " · " + count}
+                  aria-pressed={focus === k}
                   style={{
-                    left: [34, 59, 47, 24][i] + "%",
-                    top: [52, 52, 43, 30][i] + "%",
-                    animationDelay: -i + "s",
+                    left: x / 2.64 + "%",
+                    bottom: (186 - y) / 1.92 + "%",
+                    height: (34 + extra(count)) / 1.92 + "%",
                   }}
-                  className="worker"
-                >
-                  <Ghost {...m} size={39} />
-                </span>
-              ))}
-          </div>
+                  onClick={() => choose(k === focus ? "" : k)}
+                />
+              )
+            );
+          })}
+          {d.members.slice(0, 4).map((m, i) => (
+            <span
+              key={m.person}
+              title={m.name}
+              style={{
+                left: [34, 59, 47, 24][i] + "%",
+                top: [52, 52, 43, 30][i] + "%",
+                animationDelay: -i + "s",
+              }}
+              className="worker"
+            >
+              <Ghost {...m} size={39} />
+            </span>
+          ))}
         </div>
-        <div className="townNote">
-          {personal ? (
-            <button onClick={() => choose("")}>
-              {focus
-                ? lots.find((l) => l[0] === focus)?.[1] +
-                  " · " +
-                  d.me.stats["town:" + focus] +
-                  " lần ×"
-                : total + " hoạt động bạn tham gia trên tất cả dự án"}
-            </button>
-          ) : focus && records(focus).length ? (
-            <button onClick={() => choose("")}>
-              {lots.find((l) => l[0] === focus)?.[1]} ·{" "}
-              {records(focus)
-                .map((m) => m.title)
-                .join(" · ")}{" "}
-              ×
-            </button>
-          ) : d.memories.length ? (
-            d.memories.length + " hoạt động · Chọn tòa nhà để xem lịch sử"
-          ) : (
-            "Nghiệm thu hoạt động đầu tiên để xây thành phố."
-          )}
-        </div>
-      </section>
-    </>
+      </div>
+      <div className="townNote">
+        {focus && records(focus).length ? (
+          <button onClick={() => choose("")}>
+            {lots.find((l) => l[0] === focus)?.[1]} ·{" "}
+            {records(focus)
+              .map((m) => m.title)
+              .join(" · ")}{" "}
+            ×
+          </button>
+        ) : d.memories.length ? (
+          d.memories.length + " hoạt động · Chọn tòa nhà để xem lịch sử"
+        ) : (
+          "Nghiệm thu hoạt động đầu tiên để xây thành phố."
+        )}
+      </div>
+    </section>
   );
 }
 const point = (i: number, j: number) => [132 + (i - j) * 16, 51 + (i + j) * 8];
